@@ -7,8 +7,9 @@ from pathlib import Path
 class Storage:
     """SQLite store with data scoped to a guild and member."""
 
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, max_level: int = 1000) -> None:
         self.path = path
+        self.max_level = max_level
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.connection = sqlite3.connect(path)
         self.connection.row_factory = sqlite3.Row
@@ -73,7 +74,7 @@ class Storage:
         ).fetchone()
         xp_total = int(row["xp"]) + max(0, int(amount))
         level = int(row["level"])
-        while level < 1000:
+        while level < self.max_level:
             needed = 5 * level * level + 50 * level + 100
             if xp_total < needed:
                 break
