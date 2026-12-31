@@ -15,11 +15,9 @@ A clean, multi-server Discord bot project. This repository is the new project; t
 
 1. Create a Discord application and bot in the Discord Developer Portal.
 2. Enable **Message Content Intent**, **Server Members Intent**, and **Voice States Intent** as required by the enabled automatic systems.
-3. Install dependencies: `python -m pip install -r requirements.txt`
-4. Copy `.env.example` to `.env` and set `DISCORD_TOKEN`.
+3. Install the project and dependencies: `python -m pip install -e .`
+4. Set `DISCORD_TOKEN` in your hosting environment. `.env.example` documents the supported variables; the application does not load `.env` files automatically.
 5. Run: `python -m flora`
-
-The bot does not read `.env` automatically; export the variables in your hosting environment, or use your host's secret manager.
 
 ## Data
 
