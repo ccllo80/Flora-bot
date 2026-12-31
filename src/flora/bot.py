@@ -24,7 +24,7 @@ class FloraClient(discord.Client):
         intents.voice_states = True
         super().__init__(intents=intents)
         self.settings = settings
-        self.storage = Storage(settings.database_path)
+        self.storage = Storage(settings.database_path, settings.max_level)
 
     async def setup_hook(self) -> None:
         self.voice_progress.start()
